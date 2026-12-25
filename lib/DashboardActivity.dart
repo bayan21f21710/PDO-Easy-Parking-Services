@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 import 'BookingActivity.dart';
@@ -40,6 +41,43 @@ class DashboardActivity extends StatelessWidget {
           content: Text('Logout error: $e'),
         ),
       );
+    }
+  }
+
+  // Close the application
+  Future<void> closeApp(BuildContext context) async {
+    bool? confirm = await showDialog<bool>(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: const Text('Close Application'),
+          content: const Text(
+            'Are you sure you want to close the application?',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.pop(context, false);
+              },
+              child: const Text('CANCEL'),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.pop(context, true);
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.red,
+                foregroundColor: Colors.white,
+              ),
+              child: const Text('CLOSE'),
+            ),
+          ],
+        );
+      },
+    );
+
+    if (confirm == true) {
+      await SystemNavigator.pop();
     }
   }
 
@@ -107,6 +145,31 @@ class DashboardActivity extends StatelessWidget {
               Icons.delete,
               Colors.red,
             ),
+
+            const Spacer(),
+
+            // Close Application Button
+            SizedBox(
+              width: double.infinity,
+              height: 55,
+              child: ElevatedButton.icon(
+                onPressed: () => closeApp(context),
+                icon: const Icon(Icons.exit_to_app),
+                label: const Text(
+                  'CLOSE APP',
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.red,
+                  foregroundColor: Colors.white,
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 10),
           ],
         ),
       ),

@@ -46,6 +46,28 @@ class _BookingActivityState extends State<BookingActivity> {
         '${time.minute.toString().padLeft(2, '0')}';
   }
 
+  // Reset all fields without deleting saved bookings
+  void resetForm() {
+    nameController.clear();
+    plateController.clear();
+    daysController.clear();
+
+    setState(() {
+      selectedVehicle = null;
+      selectedSlot = null;
+      selectedDate = null;
+      startTime = null;
+      endTime = null;
+      totalAmount = 0;
+    });
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('All fields have been cleared'),
+      ),
+    );
+  }
+
   void calculate() {
     int days = int.tryParse(daysController.text) ?? 0;
 
@@ -460,27 +482,51 @@ class _BookingActivityState extends State<BookingActivity> {
 
               const SizedBox(height: 25),
 
-              SizedBox(
-                width: double.infinity,
-                height: 55,
-                child: ElevatedButton(
-                  onPressed: isSaving ? null : saveBooking,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.blue,
-                    foregroundColor: Colors.white,
-                  ),
-                  child: isSaving
-                      ? const CircularProgressIndicator(
-                    color: Colors.white,
-                  )
-                      : const Text(
-                    'SAVE BOOKING',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
+              // Save Booking and Reset buttons
+              Row(
+                children: [
+                  Expanded(
+                    child: SizedBox(
+                      height: 55,
+                      child: ElevatedButton(
+                        onPressed: isSaving ? null : saveBooking,
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.blue,
+                          foregroundColor: Colors.white,
+                        ),
+                        child: isSaving
+                            ? const CircularProgressIndicator(
+                          color: Colors.white,
+                        )
+                            : const Text(
+                          'SAVE BOOKING',
+                          style: TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
                     ),
                   ),
-                ),
+
+                  const SizedBox(width: 12),
+
+                  Expanded(
+                    child: SizedBox(
+                      height: 55,
+                      child: OutlinedButton.icon(
+                        onPressed: isSaving ? null : resetForm,
+                        icon: const Icon(Icons.refresh),
+                        label: const Text(
+                          'RESET',
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
 
               const SizedBox(height: 30),

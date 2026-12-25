@@ -12,7 +12,7 @@ class FirestoreService {
 
   // Administrator Firebase UID.
   static const String adminUid =
-      'H0gVbPAEkiXoeNhyFVjF6enzKNV2';
+      'H0gVbPAEkiXoeNhyFVFj6enzKNV2';
 
   // Maximum booking duration is 50 days.
   static const int maxBookingDays = 50;
