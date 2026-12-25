@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "609974461543",
+    "project_id": "pdo-easy-parking-services",
+    "storage_bucket": "pdo-easy-parking-services.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:609974461543:android:b4886e5d6124ea004ce0c2",
+        "android_client_info": {
+          "package_name": "com.example.car_parking_management"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCi1Eqs8csw4tnMY4-lfJbyC96HODpvfS4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
