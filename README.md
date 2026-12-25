@@ -1,17 +1,45 @@
-# car_parking_management
+# PDO Easy Parking Services
 
-A new Flutter project.
+## Project Overview
+PDO Easy Parking Services is a mobile application developed using Flutter to manage parking bookings. The application allows users to register, log in, book parking spaces, and manage their bookings. It also provides an admin dashboard to monitor and manage all parking reservations.
 
-## Getting Started
+## Project Objectives
+- Develop a user-friendly mobile application.
+- Allow users to register and log in securely.
+- Enable users to create, view, update, and delete parking bookings.
+- Allow users to select parking slots and booking times.
+- Prevent overlapping bookings for the same parking slot.
+- Provide administrators with booking management features.
 
-This project is a starting point for a Flutter application.
+## Main Features
+- User Registration and Login.
+- Admin Dashboard.
+- Add New Parking Booking.
+- View Parking Bookings.
+- Update Parking Bookings.
+- Delete Parking Bookings.
+- Parking Slot Selection (P01–P20).
+- Booking Date and Time Selection.
+- Booking Cost Calculation.
+- Input Validation.
+- Reset Form.
+- Close Application.
 
-A few resources to get you started if this is your first Flutter project:
+## Technologies Used
+- Flutter and Dart.
+- Firebase Authentication.
+- Cloud Firestore.
+- SQLite.
+- Android Studio.
+- Git and GitHub.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Booking Cost
+The booking cost is calculated based on the number of booking days.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+**Total Amount = Number of Days × 2 OMR**
+
+## Organization
+This project is designed as an academic mobile application prototype for PDO (Petroleum Development Oman).
+
+## Developer
+Developed as part of the Mobile Application Development course at Middle East College, Oman.
